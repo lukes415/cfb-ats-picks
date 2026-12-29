@@ -5,7 +5,6 @@ Data pipeline and ML modeling project for predicting college football ATS (again
 ## Structure
 
 - `data/notebooks/hate_watch_ATS_data_file.ipynb` — primary notebook; ingests CFBD data, engineers features, trains and evaluates models
-- `models/latest/cfb_ats_model_latest_colab.ipynb` — Colab version of the modeling notebook
 - `models/cfb_ats_model.joblib` — exported sklearn Pipeline (TargetEncoder + RandomForest), consumed directly by `cfb-ats-api`
 - `models/feature_columns.json` — ordered feature list + human-readable top factors, read by `cfb-ats-api`'s `model_loader.py`
 - `src/cfbdata/` — Python package stubs (currently empty); intended to extract notebook logic into importable modules for use by the API
