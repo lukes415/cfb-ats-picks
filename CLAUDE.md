@@ -12,6 +12,15 @@ Data pipeline and ML modeling project for predicting college football ATS (again
 - `data/features/` — engineered feature datasets (gitignored)
 - `data/processed/` — cleaned/processed data (gitignored)
 
+## Tests
+
+```bash
+pip install -r requirements.txt
+python -m pytest
+```
+
+`tests/test_model_artifacts.py` loads `models/cfb_ats_model.joblib`, checks it against `models/feature_columns.json` (46 columns, same order) and scores the sample CSV. The sample CSV lacks the 7 newer feature columns, so they're scored as empty (NaN); the test pins that gap. CI (`.github/workflows/tests.yml`) runs pytest on Python 3.13 on push to `main` and on PRs.
+
 ## Current status
 
 All active work lives in the notebooks. The `src/cfbdata/` package files (`ingest_cfbd.py`, `features.py`, `model.py`, `utils.py`) are still empty stubs — the goal is to eventually migrate notebook logic there, but `cfb-ats-api` currently consumes the exported `.joblib` + `feature_columns.json` artifacts directly rather than importing this package.

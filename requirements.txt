@@ -17,3 +17,6 @@ pyzipcode==3.0.1
 python-dateutil==4.0.0
 python-dotenv==1.2.4
 requests==2.34.2
+
+# Tests (tests/, run by .github/workflows/tests.yml). Same pin as cfb-ats-api.
+pytest==9.2.0
